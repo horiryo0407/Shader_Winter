@@ -45,5 +45,28 @@ VS_OUT VS(float4 pos : POSITION, float4 uv : TEXCOORD)
 //───────────────────────────────────────
 float4 PS(VS_OUT inData) : SV_Target
 {
-    return g_texture.Sample(g_sampler, inData.uv);
+    float4 color = g_texture.Sample(g_sampler, inData.uv);
+    
+    //ネガポジ反転
+    color.r = 1.0f - color.r; //赤チャンネルを反転
+    color.g = 1.0f - color.g; //緑チャンネルを反転
+    color.b = 1.0f - color.b; //青チャンネルを反転
+    //color.r = 0.0f;
+    //color.g = 0.0f;
+    
+    //色をグレーに
+    //float c = (color.r + color.g + color.b) / 3.0f;
+    //color = float4(c, c, c, color.a);
+    return color;
+    
+    
+    //NTSC加重平均
+    
+    //float c = color.r * 0.299f
+    //    + color.g * 0.587f
+    //    + color.b * 0.114f;
+    //return float4(c, c, c, color.a);
 }
+
+
+

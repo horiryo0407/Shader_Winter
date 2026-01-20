@@ -26,7 +26,7 @@ void Stage::Update()
 void Stage::Draw()
 {
 	Transform t;
-	t.scale_ = { 0.5f, 0.5f, 1.0f };
+	t.scale_ = { 1.0f, 1.0f, 1.0f };
 	t.Calculation();
 	XMMATRIX worldMatrix = t.GetWorldMatrix();
 	pMelbourne_->Draw(worldMatrix);
